@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="Gabriel García Osorio, desarrollador de software">
-<meta property="og:description" content="Proyectos reales, cada uno con su propio estilo: Endlez, Etheria Life, Barber, EventsG, DevLink y Abby's Tower.">
+<meta property="og:description" content="Proyectos reales, cada uno con su propio estilo: Endlez, Etheria Life, Barber, EventsG, DevLink, Abby's Tower y Hospital Manager.">
 <meta property="og:url" content="https://gabriel-garcia69.github.io/">
 <meta property="og:image" content="https://gabriel-garcia69.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,6 +44,7 @@
     <li><a href="#eventsg" data-w="eventsg"><span>EventsG</span></a></li>
     <li><a href="#devlink" data-w="devlink"><span>DevLink</span></a></li>
     <li><a href="#abbys-tower" data-w="abbys-tower"><span>Abby's Tower</span></a></li>
+    <li><a href="#hospital" data-w="hospital"><span>Hospital Manager</span></a></li>
   </ol>
 </nav>
 
@@ -164,6 +165,24 @@
             </span>
           </span>
           <img class="band__shot" src="img/abby-1-sm.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="b-hospital" style="--i:6">
+        <a class="band" href="#hospital">
+          <span class="band__in">
+            <span class="band__main">
+              <span class="band__name">Hospital <b>Manager</b></span>
+              <span class="band__more">
+                <span class="band__desc">App móvil de citas médicas, con una demo que corre en el navegador.</span>
+                <span class="band__stack">React Native, Expo, FastAPI, MySQL</span>
+              </span>
+            </span>
+            <span class="band__meta">
+              <span class="band__kind">Código abierto</span>
+              <span class="band__go"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </span>
+          <img class="band__shot" src="img/hospital-1-sm.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
         </a>
       </li>
     </ul>
@@ -463,6 +482,53 @@
     <video class="trailer__v" controls playsinline preload="none" poster="img/abby-trailer.webp" width="1280" height="720"><source src="media/abbys-tower-trailer.mp4" type="video/mp4"></video>
   </dialog>
 
+  <!-- ============ Hospital Manager ============ -->
+  <section class="world world--hospital" id="hospital" data-tone="dark" style="--steps:4" aria-labelledby="hospital-t">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="world__stage">
+      <div class="world__fx" aria-hidden="true"></div>
+      <div class="world__head">
+        <ul class="tags"><li>Código abierto</li><li>Demo en vivo</li><li>App móvil</li></ul>
+        <p class="world__voice"><span class="hm-beat" aria-hidden="true"></span>Citas médicas desde el teléfono</p>
+        <h2 class="world__name" id="hospital-t"><span class="hm-l1">Hospital</span> <span class="hm-l2">Manager</span></h2>
+        <p class="world__what">App móvil con tres roles: el paciente busca especialista y agenda en los horarios libres, el doctor lleva su agenda y su horario, y la administración ve el panel de la clínica. La demo corre completa en tu navegador: la API en Python funciona dentro de la pestaña con Pyodide.</p>
+        <p class="stack"><span class="vh">Tecnologías: </span>React Native, Expo, TypeScript, TanStack Query, Python, FastAPI, SQLAlchemy, MySQL, Pyodide, Docker</p>
+        <div class="cta">
+          <a class="btn" href="https://gabriel-garcia69.github.io/hospital-manager/" target="_blank" rel="noopener noreferrer">Probar la demo</a>
+          <a class="lnk" href="https://github.com/Gabriel-Garcia69/hospital-manager" target="_blank" rel="noopener noreferrer">Ver el código</a>
+        </div>
+        <p class="note">Entra con un toque como paciente, doctora o administración. Todas las cuentas usan la contraseña <code>demo1234</code>.</p>
+      </div>
+
+      <div class="frame" role="group" aria-label="Capturas de Hospital Manager">
+        <figure class="shot is-active" data-cam=".34,.36,1.55;.8,.5,1.6">
+          <div class="shot__win"><img src="img/hospital-1.webp" srcset="img/hospital-1-sm.webp 720w, img/hospital-1.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Tres pantallas del paciente en Hospital Manager: el inicio con su próxima cita confirmada y las especialidades, la lista de doctores con su próximo lugar libre y la elección de día y hora para agendar." decoding="async"></div>
+          <figcaption><b>Paciente.</b> Su próxima cita, los doctores por especialidad y los horarios libres de cada día, separados en mañana y tarde.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".3,.3,1.55;.78,.55,1.55">
+          <div class="shot__win"><img src="img/hospital-2.webp" srcset="img/hospital-2-sm.webp 720w, img/hospital-2.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Detalle de una cita recién agendada con el aviso de que falta la confirmación del doctor, la lista de próximas citas con su estado y el expediente de la paciente con su alergia a la penicilina." loading="lazy" decoding="async"></div>
+          <figcaption><b>Sus citas.</b> El estado de cada cita, el historial y un expediente básico con las alergias, que el doctor ve antes de la consulta.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".3,.45,1.55;.62,.82,1.6">
+          <div class="shot__win"><img src="img/hospital-3.webp" srcset="img/hospital-3-sm.webp 720w, img/hospital-3.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Agenda de la doctora con citas confirmadas y por confirmar, el detalle de una cita en curso con los botones para marcarla como atendida o como no asistida, y su horario semanal por bloques." loading="lazy" decoding="async"></div>
+          <figcaption><b>Doctor.</b> Agenda por día, citas por confirmar y, cuando llega la hora, la cita se marca como atendida con notas. También edita su horario.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".24,.62,1.6;.5,.3,1.55">
+          <div class="shot__win"><img src="img/hospital-4.webp" srcset="img/hospital-4-sm.webp 720w, img/hospital-4.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Panel de administración con las citas de hoy, las que faltan por confirmar y una gráfica de los próximos 7 días; las citas del mes por estado, las especialidades con más citas y la lista de citas con filtros." loading="lazy" decoding="async"></div>
+          <figcaption><b>Administración.</b> Panel de la clínica con gráficas de la semana, del mes por estado y por especialidad, y todas las citas con filtros.</figcaption>
+        </figure>
+        <div class="frame__nav">
+          <button class="tick is-on" type="button" aria-label="Ver captura 1 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 2 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 3 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 4 de 4"></button>
+          <span class="count" aria-hidden="true"><b>1</b>/4</span>
+        </div>
+      </div>
+      <p class="world__origin">Capturas de la demo en vivo, con los datos de ejemplo que trae el proyecto. La primera versión es de 2024; en 2026 lo rehice desde cero.</p>
+    </div>
+  </section>
+
   <!-- ============ Sobre mí ============ -->
   <section class="about" id="sobre-mi" data-tone="light" aria-labelledby="sobre-t">
     <h2 class="vh" id="sobre-t">Sobre mí</h2>
@@ -501,7 +567,7 @@
       <li><a href="tel:+529982582169">998 258 2169</a></li>
       <li><a href="https://github.com/Gabriel-Garcia69" target="_blank" rel="noopener noreferrer">github.com/Gabriel-Garcia69</a></li>
     </ul>
-    <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 </main>
 

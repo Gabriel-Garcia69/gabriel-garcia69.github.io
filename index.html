@@ -1,495 +1,361 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel García Osorio, desarrollador de software</title>
-<meta name="description" content="Portafolio de Gabriel García Osorio, desarrollador de software en Cancún. Endlez, Etheria Life, BARBER y EventsG hechos con C#, ASP.NET Core, React y SQL Server.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="Gabriel García Osorio, desarrollador de software">
-<meta property="og:description" content="Sistemas completos: la base de datos, la API y la pantalla que usa la gente. Hecho en Cancún.">
+<title>Gabriel García Osorio, desarrollador de software en Cancún</title>
+<meta name="description" content="Portafolio de Gabriel García Osorio, desarrollador de software en Cancún. Sistemas completos: la base de datos, la API y la pantalla que usa la gente.">
+<link rel="canonical" href="https://gabriel-garcia69.github.io/">
+<meta name="theme-color" content="#E7E7EC">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Gabriel García Osorio, desarrollador de software">
+<meta property="og:description" content="Cuatro proyectos reales, cada uno con su propio estilo: Endlez, Etheria Life, Barber y EventsG.">
 <meta property="og:url" content="https://gabriel-garcia69.github.io/">
 <meta property="og:image" content="https://gabriel-garcia69.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='22' font-weight='700' text-anchor='middle' fill='%23FF2B1C'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317182F'/%3E%3Cpath d='M22.5 10.2A8 8 0 1 0 24 16.5h-7.2' fill='none' stroke='%23E7E7EC' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/recursive-wght-mono-casl.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<style>
-  @font-face {
-    font-family: "Archivo"; font-style: normal; font-display: swap;
-    font-weight: 100 900; font-stretch: 62% 125%;
-    src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2");
-  }
-  @font-face {
-    font-family: "Bodoni Moda"; font-style: normal; font-display: swap; font-weight: 400 900;
-    src: url("fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2");
-  }
-  @font-face {
-    font-family: "Bodoni Moda"; font-style: italic; font-display: swap; font-weight: 400 900;
-    src: url("fonts/bodoni-moda-latin-opsz-italic.woff2") format("woff2");
-  }
-
-  :root {
-    --black: #000000;
-    --surface: #0C0C0C;
-    --surface-2: #151515;
-    --line: rgba(244, 244, 242, 0.12);
-    --line-strong: rgba(244, 244, 242, 0.3);
-    --white: #F4F4F2;
-    --muted: rgba(244, 244, 242, 0.66);
-    --red: #FF2B1C;
-    --serif: "Bodoni Moda", "Didot", Georgia, serif;
-    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --wrap: 82rem;
-    color-scheme: dark;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { display: block; max-width: 100%; }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
-
-  .label {
-    display: inline-flex; align-items: center; gap: 0.75rem;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase;
-    color: var(--muted);
-  }
-  .label::before { content: ""; width: 1.75rem; height: 1px; background: var(--red); }
-
-  /* Nav */
-  .nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 20;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
-  .mark { font-family: var(--serif); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; text-decoration: none; color: var(--white); line-height: 1; }
-  .mark span { color: var(--red); }
-  .nav ul { list-style: none; display: flex; gap: clamp(1.1rem, 3vw, 2.25rem); margin: 0; padding: 0; }
-  .nav a.link {
-    text-decoration: none; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
-    padding: 0.5rem 0; border-bottom: 1px solid transparent; transition: border-color 160ms;
-  }
-  .nav a.link:hover { border-bottom-color: var(--red); }
-
-  /* Hero */
-  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 7rem 0 clamp(3rem, 8vw, 5.5rem); overflow: hidden; }
-  .hero .ghost {
-    position: absolute; right: -0.04em; top: 50%; transform: translateY(-58%);
-    font-family: var(--sans); font-weight: 900; font-stretch: 125%;
-    font-size: clamp(14rem, 38vw, 34rem); line-height: 0.8; letter-spacing: -0.04em;
-    color: transparent; -webkit-text-stroke: 1px rgba(244, 244, 242, 0.1);
-    user-select: none; pointer-events: none;
-  }
-  .hero-inner { position: relative; width: 100%; }
-  .hero h1 {
-    font-family: var(--serif); font-weight: 800;
-    font-size: clamp(3.3rem, 12vw, 10.5rem); line-height: 0.9; letter-spacing: -0.035em;
-    margin: 1.5rem 0 2rem;
-  }
-  .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
-  .hero h1 .line > span { display: inline-block; animation: rise 900ms cubic-bezier(.2,.8,.2,1) both; }
-  .hero h1 .line:nth-child(2) > span { animation-delay: 120ms; font-style: italic; font-weight: 600; }
-  @keyframes rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
-  .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: end; }
-  .hero p { max-width: 38rem; margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); text-wrap: pretty; }
-  .hero p strong { color: var(--white); font-weight: 600; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
-    padding: 0 1.75rem; text-decoration: none; background: transparent;
-    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
-    border: 1px solid var(--line-strong); transition: background-color 160ms, border-color 160ms, color 160ms;
-  }
-  .btn:hover { border-color: var(--white); }
-  .btn.red { background: var(--red); border-color: var(--red); color: var(--black); }
-  .btn.red:hover { background: var(--white); border-color: var(--white); }
-
-  /* Tira de tecnologías */
-  .ticker { position: relative; background: var(--red); color: var(--black); overflow: hidden; border-block: 1px solid var(--red); }
-  .ticker-track { display: flex; width: max-content; animation: slide 46s linear infinite; }
-  .ticker.paused .ticker-track { animation-play-state: paused; }
-  .ticker ul { list-style: none; display: flex; margin: 0; padding: 0.95rem 0; }
-  .ticker li {
-    font-weight: 900; font-stretch: 112%; font-size: clamp(0.95rem, 1.6vw, 1.2rem);
-    letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; padding: 0 1.4rem;
-    display: flex; align-items: center; gap: 2.8rem;
-  }
-  .ticker li::after { content: ""; width: 0.45rem; height: 0.45rem; background: var(--black); transform: rotate(45deg); }
-  .ticker .pause {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 3.25rem; z-index: 2;
-    display: grid; place-items: center; cursor: pointer;
-    background: var(--red); border: 0; border-left: 1px solid rgba(0,0,0,0.35);
-  }
-  .ticker .pause:hover { background: var(--black); color: var(--red); }
-  .ticker .pause:focus-visible { outline-color: var(--black); outline-offset: -4px; }
-  .ticker .pause svg { width: 1rem; height: 1rem; fill: currentColor; }
-  .ticker .pause .i-play { display: none; }
-  .ticker.paused .pause .i-play { display: block; }
-  .ticker.paused .pause .i-pause { display: none; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-
-  /* Secciones */
-  section { scroll-margin-top: 4.5rem; }
-  .section-head {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: end; gap: 1rem 3rem;
-    padding: clamp(5rem, 11vw, 8.5rem) 0 clamp(2.25rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line);
-  }
-  .section-head h2 {
-    font-weight: 900; font-stretch: 125%; text-transform: uppercase;
-    font-size: clamp(2.4rem, 6.4vw, 5.5rem); line-height: 0.9; letter-spacing: -0.01em; margin: 0;
-  }
-  .section-head p { margin: 0; color: var(--muted); }
-
-  /* Cada proyecto, como un drop */
-  .drop { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 4rem); align-items: center; padding: clamp(3rem, 7vw, 5.5rem) 0; border-bottom: 1px solid var(--line); }
-  article.drop:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
-  article.drop:nth-of-type(even) .shot { order: 2; }
-
-  .shot { margin: 0; }
-  .stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); transition: border-color 200ms; }
-  .stage:has(a.frame:hover), .stage:has(a.frame:focus-visible) { border-color: var(--red); }
-  .frame { position: absolute; inset: 0; display: block; }
-  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity 380ms ease, transform 900ms cubic-bezier(.2,.8,.2,1); }
-  .frame img.alt { opacity: 0; }
-  .shot.alt-on .frame img.alt { opacity: 1; }
-  a.frame:hover img { transform: scale(1.015); }
-  .frame .hint {
-    position: absolute; left: 0.9rem; bottom: 0.9rem; z-index: 1;
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
-    background: rgba(0,0,0,0.82); padding: 0.45rem 0.7rem; border: 1px solid var(--line-strong);
-  }
-  .switch { position: absolute; right: 0.9rem; bottom: 0.9rem; z-index: 2; display: flex; gap: 0.4rem; }
-  .switch button {
-    width: 2.5rem; height: 2.5rem; cursor: pointer; display: grid; place-items: center;
-    background: rgba(0,0,0,0.82); border: 1px solid var(--line-strong);
-    font-size: 0.8rem; font-weight: 800; transition: background-color 160ms, color 160ms, border-color 160ms;
-  }
-  .switch button:hover { border-color: var(--white); }
-  .switch button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--black); }
-  .js .stage::after { /* cortina roja que se abre al entrar en pantalla */
-    content: ""; position: absolute; inset: 0; z-index: 3; background: var(--red);
-    transform-origin: right center; transform: scaleX(1);
-    transition: transform 900ms cubic-bezier(.7,0,.2,1);
-  }
-  .js .stage.in::after { transform: scaleX(0); }
-  .shot figcaption { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); }
-
-  .info .top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .num { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.35rem; color: var(--red); line-height: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .tag { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.3rem 0.55rem; border: 1px solid var(--line-strong); }
-  .tag.live { background: var(--red); border-color: var(--red); color: var(--black); }
-  .tag.closed { background: var(--surface-2); color: var(--muted); }
-  .info h3 {
-    font-weight: 900; font-stretch: 125%; text-transform: uppercase;
-    font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 0.92; letter-spacing: -0.01em;
-    margin: 0.9rem 0 1rem; overflow-wrap: anywhere;
-  }
-  .info p { margin: 0 0 1.25rem; color: var(--muted); max-width: 34rem; }
-  .stack { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; padding: 0; margin: 0 0 1.75rem; font-size: 0.9rem; font-weight: 600; }
-  .stack li + li::before { content: "/"; color: var(--red); margin-right: 1rem; font-weight: 400; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .links .btn { min-height: 2.9rem; padding: 0 1.25rem; font-size: 0.7rem; }
-  .private { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); border-left: 1px solid var(--red); padding-left: 0.9rem; max-width: 30rem; }
-
-  /* Stack */
-  .layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-  .layer { padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2rem) clamp(2.5rem, 5vw, 3.5rem) 0; }
-  .layer + .layer { border-left: 1px solid var(--line); padding-left: clamp(1rem, 2.5vw, 2rem); }
-  .layer h3 { font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 0 0 0.25rem; }
-  .layer small { display: block; color: var(--muted); margin-bottom: 1.5rem; }
-  .layer ul { list-style: none; margin: 0; padding: 0; font-size: 1.15rem; font-weight: 500; }
-  .layer li { padding: 0.45rem 0; border-top: 1px solid var(--line); }
-
-  /* Lema */
-  .motto { padding-block: clamp(5rem, 12vw, 9rem); }
-  .motto blockquote { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
-  .motto blockquote em { font-weight: 500; }
-  .motto blockquote::before { content: ""; display: block; width: 3.5rem; height: 3px; background: var(--red); margin-bottom: 1.75rem; }
-
-  /* Contacto */
-  .contact { background: var(--red); color: var(--black); }
-  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; padding-block: clamp(3.5rem, 8vw, 6rem); }
-  .contact h2 { margin: 0; font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(2rem, 8.2vw, 6.5rem); line-height: 0.88; overflow-wrap: anywhere; }
-  .contact p { margin: 1rem 0 0; font-weight: 600; max-width: 32rem; }
-  .contact .btn { border-color: var(--black); color: var(--black); }
-  .contact .btn:hover { background: var(--black); color: var(--red); }
-  .contact :focus-visible { outline-color: var(--black); }
-  .reach { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-weight: 800; font-size: clamp(1.05rem, 3.2vw, 1.75rem); letter-spacing: -0.01em; }
-  .reach a { color: inherit; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-  .reach a:hover { background: var(--black); color: var(--red); text-decoration-color: transparent; }
-
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-
-  @media (max-width: 64rem) {
-    .section-head { grid-template-columns: minmax(0, 1fr); }
-  }
-
-  @media (max-width: 56rem) {
-    .hero-row, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
-    .drop, article.drop:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
-    article.drop:nth-of-type(even) .shot { order: 0; }
-    .layers { grid-template-columns: 1fr; }
-    .layer + .layer { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-    .nav ul li.hide-sm { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero h1 .line > span { animation: none; }
-    .ticker-track { animation: none; }
-    .js .stage::after { display: none; }
-    .frame img { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gabriel García Osorio","jobTitle":"Desarrollador de software","url":"https://gabriel-garcia69.github.io/","address":{"@type":"PostalAddress","addressLocality":"Cancún","addressCountry":"MX"},"sameAs":["https://github.com/Gabriel-Garcia69"]}</script>
 </head>
 <body>
+<a class="skip" href="#proyectos">Saltar a los proyectos</a>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Inicio">G<span>.</span></a>
+<header class="bar" data-tone="light">
+  <a class="bar__mark" href="#inicio" aria-label="Gabriel García, inicio">Gabriel García</a>
+  <nav aria-label="Principal">
     <ul>
-      <li><a class="link" href="#proyectos">Proyectos</a></li>
-      <li class="hide-sm"><a class="link" href="#stack">Stack</a></li>
-      <li><a class="link" href="#contacto">Contacto</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li class="bar__opt"><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
-  </div>
+  </nav>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="ghost" aria-hidden="true">04</div>
-    <div class="wrap hero-inner">
-      <span class="label">Desarrollador de software, Cancún</span>
-      <h1><span class="line"><span>Gabriel</span></span><span class="line"><span>García Osorio</span></span></h1>
-      <div class="hero-row">
-        <p>TSU en Desarrollo de Software Multiplataforma y estudiante de <strong>Ingeniería en Desarrollo de Software</strong> en la UT Cancún. Hago sistemas completos: la base de datos, la API y la pantalla que usa la gente.</p>
-        <div class="actions">
-          <a class="btn red" href="#proyectos">Ver proyectos</a>
-          <a class="btn" href="https://github.com/Gabriel-Garcia69">GitHub</a>
+<nav class="rail" aria-label="Ir a un proyecto">
+  <ol>
+    <li><a href="#endlez" data-w="endlez"><span>Endlez</span></a></li>
+    <li><a href="#etheria" data-w="etheria"><span>Etheria Life</span></a></li>
+    <li><a href="#barber" data-w="barber"><span>Barber</span></a></li>
+    <li><a href="#eventsg" data-w="eventsg"><span>EventsG</span></a></li>
+  </ol>
+</nav>
+
+<main id="contenido">
+
+  <!-- ============ Portada ============ -->
+  <section class="hero" id="inicio" data-tone="light" aria-labelledby="nombre">
+    <h1 class="hero__name" id="nombre" data-morph><span class="w">Gabriel</span> <span class="w">García</span> <span class="w">Osorio</span></h1>
+    <div class="hero__intro">
+      <p class="hero__role">Desarrollador de software en Cancún</p>
+      <p class="hero__lede">Hago sistemas completos: la base de datos, la API y la pantalla que usa la gente.</p>
+    </div>
+
+    <ul class="bands" id="proyectos">
+      <li class="b-endlez" style="--i:0">
+        <a class="band" href="#endlez">
+          <span class="band__in">
+            <span class="band__main">
+              <span class="band__name">Endlez</span>
+              <span class="band__more">
+                <span class="band__desc">Tienda en línea de una marca de streetwear de Cancún.</span>
+                <span class="band__stack">React, ASP.NET Core 8, SQL Server, Mercado Pago</span>
+              </span>
+            </span>
+            <span class="band__meta">
+              <span class="band__kind">En línea</span>
+              <span class="band__go"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </span>
+          <img class="band__shot" src="img/endlez-2-sm.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="b-etheria" style="--i:1">
+        <a class="band" href="#etheria">
+          <span class="band__in">
+            <span class="band__main">
+              <span class="band__name">Etheria Life</span>
+              <span class="band__more">
+                <span class="band__desc">Plataforma y panel para una agencia de viajes de Cancún.</span>
+                <span class="band__stack">React, TypeScript, ASP.NET Core 8, Capacitor</span>
+              </span>
+            </span>
+            <span class="band__meta">
+              <span class="band__kind">Privado</span>
+              <span class="band__go"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </span>
+          <img class="band__shot" src="img/etheria-1-sm.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="b-barber" style="--i:2">
+        <a class="band" href="#barber">
+          <span class="band__in">
+            <span class="band__main">
+              <span class="band__name">Barber</span>
+              <span class="band__more">
+                <span class="band__desc">Plataforma para barberías con varias sucursales.</span>
+                <span class="band__stack">.NET 9, Clean Architecture, React, Stripe</span>
+              </span>
+            </span>
+            <span class="band__meta">
+              <span class="band__kind">En desarrollo</span>
+              <span class="band__go"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </span>
+          <img class="band__shot" src="img/barber-1-sm.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="b-eventsg" style="--i:3">
+        <a class="band" href="#eventsg">
+          <span class="band__in">
+            <span class="band__main">
+              <span class="band__name">EventsG</span>
+              <span class="band__more">
+                <span class="band__desc">Gestión de eventos y cotizaciones, con código abierto.</span>
+                <span class="band__stack">React, Redux Toolkit, ASP.NET Core 8, SQL Server</span>
+              </span>
+            </span>
+            <span class="band__meta">
+              <span class="band__kind">Código abierto</span>
+              <span class="band__go"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </span>
+          </span>
+          <img class="band__shot" src="img/eventsg-1-sm.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ Endlez ============ -->
+  <section class="world world--endlez" id="endlez" data-tone="dark" style="--steps:3" aria-labelledby="endlez-t">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Too street for fashion</span><span>Endlez</span><span>Too street for fashion</span><span>Endlez</span><span>Too street for fashion</span><span>Endlez</span><span>Too street for fashion</span><span>Endlez</span>
+        <span>Too street for fashion</span><span>Endlez</span><span>Too street for fashion</span><span>Endlez</span><span>Too street for fashion</span><span>Endlez</span><span>Too street for fashion</span><span>Endlez</span>
+      </div>
+    </div>
+    <div class="world__stage">
+      <div class="world__head">
+        <ul class="tags"><li>En línea</li><li>Freelance</li></ul>
+        <h2 class="world__name" id="endlez-t">Endlez</h2>
+        <p class="world__what">Tienda en línea de Endlez, una marca de streetwear de Cancún. Catálogo por drops, carrito, pagos con Mercado Pago, envíos con Pakke y panel de administración.</p>
+        <p class="stack"><span class="vh">Tecnologías: </span>React, Tailwind CSS, ASP.NET Core 8, EF Core, SQL Server, Mercado Pago</p>
+        <div class="cta">
+          <a class="btn" href="https://endlez.com.mx" target="_blank" rel="noopener noreferrer">Ver sitio en vivo</a>
+          <a class="lnk" href="https://github.com/Gabriel-Garcia69/endlezback" target="_blank" rel="noopener noreferrer">Código de la API</a>
         </div>
+      </div>
+
+      <div class="frame" role="group" aria-label="Capturas de Endlez">
+        <figure class="shot is-active" data-cam=".5,.47,1.4">
+          <div class="shot__win"><img src="img/endlez-1.webp" srcset="img/endlez-1-sm.webp 720w, img/endlez-1.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Inicio de Endlez: video a pantalla completa de una persona pegando un cartel de lucha libre en un muro de ladrillo, con el logotipo rojo y el menú arriba." decoding="async"></div>
+          <figcaption><b>Inicio.</b> Un video de la marca, a pantalla completa, abre el sitio.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".2,.22,2;.2,.72,1.7">
+          <div class="shot__win"><img src="img/endlez-2.webp" srcset="img/endlez-2-sm.webp 720w, img/endlez-2.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Catálogo de Endlez con el título New Drop en blanco y rojo, filtros de existencia y las primeras prendas del drop vigente." loading="lazy" decoding="async"></div>
+          <figcaption><b>Catálogo por drops.</b> El drop vigente va arriba, con filtros para ver todo, lo disponible o lo agotado.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".5,.68,1.35">
+          <div class="shot__win"><img src="img/endlez-3.webp" srcset="img/endlez-3-sm.webp 720w, img/endlez-3.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Sección Drops anteriores de Endlez con cuatro prendas marcadas como agotadas, con su nombre y precio." loading="lazy" decoding="async"></div>
+          <figcaption><b>Drops anteriores.</b> Lo agotado se queda a la vista, marcado, como archivo de la marca.</figcaption>
+        </figure>
+        <div class="frame__nav" aria-hidden="false">
+          <button class="tick is-on" type="button" aria-label="Ver captura 1 de 3"></button>
+          <button class="tick" type="button" aria-label="Ver captura 2 de 3"></button>
+          <button class="tick" type="button" aria-label="Ver captura 3 de 3"></button>
+          <span class="count" aria-hidden="true"><b>1</b>/3</span>
+        </div>
+      </div>
+      <p class="world__origin">Capturas del sitio en producción.</p>
+    </div>
+  </section>
+
+  <!-- ============ Etheria Life ============ -->
+  <section class="world world--etheria" id="etheria" data-tone="dark" style="--steps:4" aria-labelledby="etheria-t">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="world__stage">
+      <div class="world__fx" aria-hidden="true"><i class="wave wave--a"></i><i class="wave wave--b"></i></div>
+      <div class="world__head">
+        <ul class="tags"><li>Privado</li><li>Freelance</li></ul>
+        <h2 class="world__name" id="etheria-t">Etheria Life</h2>
+        <p class="world__what">Plataforma para una agencia de viajes de Cancún: destinos, hoteles, promociones y cotización por WhatsApp. Incluye un panel para reservas, cotizaciones, clientes y finanzas, y una app Android del equipo con notificaciones push.</p>
+        <p class="stack"><span class="vh">Tecnologías: </span>React 19, TypeScript, Tailwind CSS, ASP.NET Core 8, SQL Server, Capacitor, Firebase</p>
+        <div class="cta">
+          <p class="note">Código y sitio privados del cliente.</p>
+        </div>
+      </div>
+
+      <div class="frame" role="group" aria-label="Capturas de Etheria Life">
+        <figure class="shot is-active" data-cam=".35,.3,1.6;.55,.8,1.5">
+          <div class="shot__win"><img src="img/etheria-1.webp" srcset="img/etheria-1-sm.webp 720w, img/etheria-1.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Inicio de Etheria Life: vista aérea de una playa con el título Descubre el mundo con nosotros, buscador de destinos y cifras de la agencia." decoding="async"></div>
+          <figcaption><b>Inicio.</b> Buscador por destino, cotización directa y asesoría por WhatsApp desde el primer vistazo.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".3,.2,1.7;.3,.78,1.7">
+          <div class="shot__win"><img src="img/etheria-2.webp" srcset="img/etheria-2-sm.webp 720w, img/etheria-2.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Página del destino Riviera Maya en Etheria Life, con los hoteles que ofrece y el botón para cotizar ese destino." loading="lazy" decoding="async"></div>
+          <figcaption><b>Destinos.</b> Cada destino reúne sus hoteles y permite cotizar ese viaje.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".3,.8,1.7;.78,.78,1.7">
+          <div class="shot__win"><img src="img/etheria-3.webp" srcset="img/etheria-3-sm.webp 720w, img/etheria-3.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Ficha de un hotel en Etheria Life con galería de fotos, descripción y botones para reservar o contactar por WhatsApp." loading="lazy" decoding="async"></div>
+          <figcaption><b>Hotel.</b> Galería, descripción y contacto por WhatsApp; el precio se da por consulta.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".45,.2,1.8;.8,.22,1.8">
+          <div class="shot__win"><img src="img/etheria-4.webp" srcset="img/etheria-4-sm.webp 720w, img/etheria-4.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Panel de administración de Etheria Life: catálogo de hoteles con búsqueda, importación y exportación en CSV." loading="lazy" decoding="async"></div>
+          <figcaption><b>Panel.</b> El catálogo de hoteles se administra con búsqueda, importación y exportación en CSV.</figcaption>
+        </figure>
+        <div class="frame__nav">
+          <button class="tick is-on" type="button" aria-label="Ver captura 1 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 2 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 3 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 4 de 4"></button>
+          <span class="count" aria-hidden="true"><b>1</b>/4</span>
+        </div>
+      </div>
+      <p class="world__origin">Las tres primeras son de la versión en pruebas, con el contenido actual del cliente. La del panel es de mi entorno local, con datos de demostración.</p>
+    </div>
+  </section>
+
+  <!-- ============ Barber ============ -->
+  <section class="world world--barber" id="barber" data-tone="dark" style="--steps:4" aria-labelledby="barber-t">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="world__stage">
+      <div class="world__fx" aria-hidden="true"><i class="pole"></i></div>
+      <div class="world__head">
+        <ul class="tags"><li>Privado</li><li>En desarrollo</li></ul>
+        <h2 class="world__name" id="barber-t">Barber</h2>
+        <p class="world__voice">Reserva tu corte en segundos</p>
+        <p class="world__what">Plataforma para barberías con varias sucursales: cada una con su página pública, agenda de citas, caja, órdenes con código QR, cobros con Stripe, comisiones por barbero y reportes de ingresos.</p>
+        <p class="stack"><span class="vh">Tecnologías: </span>.NET 9, Clean Architecture, EF Core, SQL Server, React y TypeScript, xUnit, Docker</p>
+        <div class="cta">
+          <p class="note">Código privado mientras lo termino.</p>
+        </div>
+      </div>
+
+      <div class="frame" role="group" aria-label="Capturas de Barber">
+        <figure class="shot is-active" data-cam=".25,.25,1.9;.4,.78,1.6">
+          <div class="shot__win"><img src="img/barber-1.webp" srcset="img/barber-1-sm.webp 720w, img/barber-1.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Página pública de una barbería de ejemplo: Reserva tu corte en segundos, con la lista de servicios, precios y duración." decoding="async"></div>
+          <figcaption><b>Página pública.</b> Cada barbería tiene la suya, con servicios, precios y el botón para reservar.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".58,.45,1.55">
+          <div class="shot__win"><img src="img/barber-2.webp" srcset="img/barber-2-sm.webp 720w, img/barber-2.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Agenda de citas del día en el panel de Barber, con hora, barbero, servicio, cliente y estado de cada cita." loading="lazy" decoding="async"></div>
+          <figcaption><b>Agenda.</b> Las citas del día, con barbero, servicio, cliente y estado.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".5,.5,1.9">
+          <div class="shot__win"><img src="img/barber-3.webp" srcset="img/barber-3-sm.webp 720w, img/barber-3.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Pantalla de cobro de una orden de Barber con el servicio, el total y el botón Pagar con tarjeta." loading="lazy" decoding="async"></div>
+          <figcaption><b>Cobro.</b> La orden se paga con tarjeta desde un enlace o un código QR.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".6,.4,1.5">
+          <div class="shot__win"><img src="img/barber-4.webp" srcset="img/barber-4-sm.webp 720w, img/barber-4.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Reportes de Barber: ingresos totales, por tarjeta y en efectivo, órdenes pagadas e ingresos por barbero." loading="lazy" decoding="async"></div>
+          <figcaption><b>Reportes.</b> Ingresos totales, por método de pago y por barbero en el rango de fechas que elijas.</figcaption>
+        </figure>
+        <div class="frame__nav">
+          <button class="tick is-on" type="button" aria-label="Ver captura 1 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 2 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 3 de 4"></button>
+          <button class="tick" type="button" aria-label="Ver captura 4 de 4"></button>
+          <span class="count" aria-hidden="true"><b>1</b>/4</span>
+        </div>
+      </div>
+      <p class="world__origin">Capturas de mi entorno local, con datos de demostración.</p>
+    </div>
+  </section>
+
+  <!-- ============ EventsG ============ -->
+  <section class="world world--eventsg" id="eventsg" data-tone="light" style="--steps:3" aria-labelledby="eventsg-t">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="world__stage">
+      <div class="world__fx" aria-hidden="true"></div>
+      <div class="world__head">
+        <ul class="tags"><li>Código abierto</li><li>Estadías</li></ul>
+        <h2 class="world__name" id="eventsg-t">EventsG</h2>
+        <p class="world__what">Sistema de gestión de eventos para empresas organizadoras: usuarios, empresas, clientes, productos, eventos y cotizaciones, con panel de administración y API en ASP.NET Core. Es mi proyecto de estadías del TSU, hecho en OpSET en 2024.</p>
+        <dl class="kpis">
+          <div><dt>Eventos</dt><dd><span data-count data-to="16">16</span></dd></div>
+          <div><dt>Invitados</dt><dd><span data-count data-to="3530">3,530</span></dd></div>
+          <div><dt>Cotizado</dt><dd><span data-count data-to="1100840" data-money>$1,100,840</span></dd></div>
+        </dl>
+        <p class="stack"><span class="vh">Tecnologías: </span>React, Redux Toolkit, Tailwind CSS, ASP.NET Core 8, EF Core, SQL Server</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/Gabriel-Garcia69/EventsG" target="_blank" rel="noopener noreferrer">Ver código</a>
+        </div>
+      </div>
+
+      <div class="frame" role="group" aria-label="Capturas de EventsG">
+        <figure class="shot is-active" data-cam=".62,.25,1.7;.65,.62,1.6">
+          <div class="shot__win"><img src="img/eventsg-1.webp" srcset="img/eventsg-1-sm.webp 720w, img/eventsg-1.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Dashboard de EventsG con eventos, próximos eventos, monto cotizado y aprobado, gráfica por mes y eventos por estatus." decoding="async"></div>
+          <figcaption><b>Dashboard.</b> Eventos, invitados, lo cotizado contra lo aprobado y las próximas fechas, filtrados por rango de fechas.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".6,.5,1.4">
+          <div class="shot__win"><img src="img/eventsg-2.webp" srcset="img/eventsg-2-sm.webp 720w, img/eventsg-2.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Listado de eventos en EventsG con tipo, empresa, invitados, fechas y estatus." loading="lazy" decoding="async"></div>
+          <figcaption><b>Eventos.</b> Tipo, empresa, invitados, fechas y un estatus con color.</figcaption>
+        </figure>
+        <figure class="shot" data-cam=".6,.5,1.4">
+          <div class="shot__win"><img src="img/eventsg-3.webp" srcset="img/eventsg-3-sm.webp 720w, img/eventsg-3.webp 1440w" sizes="(min-width: 960px) 56vw, 92vw" width="1440" height="900" alt="Listado de cotizaciones en EventsG con contrato, cliente, salón, horario, total y estatus." loading="lazy" decoding="async"></div>
+          <figcaption><b>Cotizaciones.</b> Contrato, cliente, salón, horario, total y estatus.</figcaption>
+        </figure>
+        <div class="frame__nav">
+          <button class="tick is-on" type="button" aria-label="Ver captura 1 de 3"></button>
+          <button class="tick" type="button" aria-label="Ver captura 2 de 3"></button>
+          <button class="tick" type="button" aria-label="Ver captura 3 de 3"></button>
+          <span class="count" aria-hidden="true"><b>1</b>/3</span>
+        </div>
+      </div>
+      <p class="world__origin">Capturas de mi entorno local, con datos de demostración.</p>
+    </div>
+  </section>
+
+  <!-- ============ Sobre mí ============ -->
+  <section class="about" id="sobre-mi" data-tone="light" aria-labelledby="sobre-t">
+    <h2 class="vh" id="sobre-t">Sobre mí</h2>
+    <blockquote class="about__quote" data-morph-words><p>Primero entender el problema; después, el código.</p></blockquote>
+    <div class="about__cols">
+      <div class="about__text">
+        <p>TSU en Desarrollo de Software Multiplataforma y estudiante de Ingeniería en Desarrollo de Software en la UT Cancún.</p>
+        <p>Me gusta el software que se explica solo, el que no obliga a nadie a leer instrucciones. Llegar a eso lleva mucho trabajo que nadie ve, y por eso lo disfruto.</p>
+      </div>
+      <div class="about__stack">
+        <section aria-labelledby="st-ui">
+          <h3 id="st-ui">Interfaz</h3>
+          <p class="about__sub">Lo que ve el usuario</p>
+          <ul><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Redux Toolkit</li><li>Capacitor</li></ul>
+        </section>
+        <section aria-labelledby="st-api">
+          <h3 id="st-api">API</h3>
+          <p class="about__sub">La lógica del negocio</p>
+          <ul><li>C# y ASP.NET Core</li><li>Clean Architecture</li><li>JWT e Identity</li><li>Node.js y NestJS</li><li>Mercado Pago, Stripe y Pakke</li></ul>
+        </section>
+        <section aria-labelledby="st-db">
+          <h3 id="st-db">Datos</h3>
+          <p class="about__sub">Donde vive la información</p>
+          <ul><li>SQL Server</li><li>Entity Framework Core</li><li>Supabase</li><li>Docker</li></ul>
+        </section>
       </div>
     </div>
   </section>
 
-  <div class="ticker" id="ticker">
-    <p class="sr-only">Tecnologías que uso: C#, ASP.NET Core, React, TypeScript, SQL Server, Entity Framework Core, Node.js, NestJS, Tailwind CSS y Docker.</p>
-    <div class="ticker-track" aria-hidden="true">
-      <ul><li>C#</li><li>ASP.NET Core</li><li>React</li><li>TypeScript</li><li>SQL Server</li><li>Entity Framework Core</li><li>Node.js</li><li>NestJS</li><li>Tailwind CSS</li><li>Docker</li></ul>
-      <ul><li>C#</li><li>ASP.NET Core</li><li>React</li><li>TypeScript</li><li>SQL Server</li><li>Entity Framework Core</li><li>Node.js</li><li>NestJS</li><li>Tailwind CSS</li><li>Docker</li></ul>
-    </div>
-    <button class="pause" type="button" aria-label="Pausar el movimiento de la tira" aria-pressed="false">
-      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12"/><rect x="9.6" y="2" width="3.4" height="12"/></svg>
-      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
-    </button>
-  </div>
-
-  <section id="proyectos" class="wrap">
-    <div class="section-head">
-      <h2>Proyectos</h2>
-      <p>Cuatro sistemas con usuarios reales o con datos de demostración. Cambia de captura con los botones 1 y 2 de cada imagen.</p>
-    </div>
-
-    <article class="drop">
-      <figure class="shot">
-        <div class="stage">
-          <a class="frame" href="https://endlez.com.mx" aria-label="Abrir endlez.com.mx">
-            <img src="img/endlez-1.webp" srcset="img/endlez-1-sm.webp 720w, img/endlez-1.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Página de productos de Endlez con el drop 008 y los precios en pesos" loading="lazy" decoding="async" width="1440" height="900">
-            <img class="alt" src="img/endlez-2.webp" srcset="img/endlez-2-sm.webp 720w, img/endlez-2.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Catálogo de Endlez con drops anteriores marcados como agotados" loading="lazy" decoding="async" width="1440" height="900">
-            <span class="hint">Ver sitio</span>
-          </a>
-          <div class="switch" role="group" aria-label="Capturas de Endlez">
-            <button type="button" aria-pressed="true" aria-label="Captura 1 de Endlez">1</button>
-            <button type="button" aria-pressed="false" aria-label="Captura 2 de Endlez">2</button>
-          </div>
-        </div>
-        <figcaption>Capturas del sitio en producción.</figcaption>
-      </figure>
-      <div class="info">
-        <div class="top"><span class="num">01</span><div class="tags"><span class="tag live">En línea</span><span class="tag">Freelance</span></div></div>
-        <h3>Endlez</h3>
-        <p>Tienda en línea de Endlez, una marca de streetwear de Cancún. Catálogo por drops, carrito, pagos con Mercado Pago, envíos con Pakke y panel de administración.</p>
-        <ul class="stack"><li>React</li><li>Tailwind CSS</li><li>ASP.NET Core 8</li><li>EF Core</li><li>SQL Server</li><li>Mercado Pago</li></ul>
-        <div class="links">
-          <a class="btn red" href="https://endlez.com.mx">Ver sitio en vivo</a>
-          <a class="btn" href="https://github.com/Gabriel-Garcia69/endlezback">Código de la API</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="drop">
-      <figure class="shot">
-        <div class="stage">
-          <div class="frame">
-            <img src="img/etheria-1.webp" srcset="img/etheria-1-sm.webp 720w, img/etheria-1.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Inicio de Etheria Life con una playa vista desde arriba y el buscador de destinos" loading="lazy" decoding="async" width="1440" height="900">
-            <img class="alt" src="img/etheria-2.webp" srcset="img/etheria-2-sm.webp 720w, img/etheria-2.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Ficha de un hotel en Etheria Life con galería de fotos y botón para reservar" loading="lazy" decoding="async" width="1440" height="900">
-          </div>
-          <div class="switch" role="group" aria-label="Capturas de Etheria Life">
-            <button type="button" aria-pressed="true" aria-label="Captura 1 de Etheria Life">1</button>
-            <button type="button" aria-pressed="false" aria-label="Captura 2 de Etheria Life">2</button>
-          </div>
-        </div>
-        <figcaption>Capturas de la versión en pruebas, con el contenido actual del cliente.</figcaption>
-      </figure>
-      <div class="info">
-        <div class="top"><span class="num">02</span><div class="tags"><span class="tag closed">Privado</span><span class="tag">Freelance</span></div></div>
-        <h3>Etheria Life</h3>
-        <p>Plataforma para una agencia de viajes de Cancún: destinos, hoteles, promociones y cotización por WhatsApp. Incluye un panel para reservas, cotizaciones, clientes y finanzas, y una app Android del equipo con notificaciones push.</p>
-        <ul class="stack"><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>ASP.NET Core 8</li><li>SQL Server</li><li>Capacitor</li><li>Firebase</li></ul>
-        <p class="private">Código y sitio privados del cliente.</p>
-      </div>
-    </article>
-
-    <article class="drop">
-      <figure class="shot">
-        <div class="stage">
-          <div class="frame">
-            <img src="img/barber-1.webp" srcset="img/barber-1-sm.webp 720w, img/barber-1.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Página pública de una barbería en BARBER con sus servicios y precios" loading="lazy" decoding="async" width="1440" height="900">
-            <img class="alt" src="img/barber-2.webp" srcset="img/barber-2-sm.webp 720w, img/barber-2.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Agenda de citas del administrador de sucursal en BARBER" loading="lazy" decoding="async" width="1440" height="900">
-          </div>
-          <div class="switch" role="group" aria-label="Capturas de BARBER">
-            <button type="button" aria-pressed="true" aria-label="Captura 1 de BARBER">1</button>
-            <button type="button" aria-pressed="false" aria-label="Captura 2 de BARBER">2</button>
-          </div>
-        </div>
-        <figcaption>Capturas de mi entorno local, con datos de demostración.</figcaption>
-      </figure>
-      <div class="info">
-        <div class="top"><span class="num">03</span><div class="tags"><span class="tag closed">Privado</span><span class="tag">En desarrollo</span></div></div>
-        <h3>Barber</h3>
-        <p>Plataforma para barberías con varias sucursales: cada una con su página pública, agenda de citas, caja, órdenes con código QR, cobros con Stripe, comisiones por barbero y reportes de ingresos.</p>
-        <ul class="stack"><li>.NET 9</li><li>Clean Architecture</li><li>EF Core</li><li>SQL Server</li><li>React + TypeScript</li><li>xUnit</li><li>Docker</li></ul>
-        <p class="private">Código privado mientras lo termino.</p>
-      </div>
-    </article>
-
-    <article class="drop">
-      <figure class="shot">
-        <div class="stage">
-          <a class="frame" href="https://github.com/Gabriel-Garcia69/EventsG" aria-label="Abrir el código de EventsG en GitHub">
-            <img src="img/eventsg-1.webp" srcset="img/eventsg-1-sm.webp 720w, img/eventsg-1.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Listado de eventos en el panel de EventsG" loading="lazy" decoding="async" width="1440" height="900">
-            <img class="alt" src="img/eventsg-2.webp" srcset="img/eventsg-2-sm.webp 720w, img/eventsg-2.webp 1440w" sizes="(max-width: 56rem) 100vw, 780px" alt="Listado de cotizaciones en el panel de EventsG" loading="lazy" decoding="async" width="1440" height="900">
-            <span class="hint">Ver código</span>
-          </a>
-          <div class="switch" role="group" aria-label="Capturas de EventsG">
-            <button type="button" aria-pressed="true" aria-label="Captura 1 de EventsG">1</button>
-            <button type="button" aria-pressed="false" aria-label="Captura 2 de EventsG">2</button>
-          </div>
-        </div>
-        <figcaption>Capturas de mi entorno local, con datos de demostración.</figcaption>
-      </figure>
-      <div class="info">
-        <div class="top"><span class="num">04</span><div class="tags"><span class="tag">Código abierto</span><span class="tag">Estadías</span></div></div>
-        <h3>EventsG</h3>
-        <p>Sistema de gestión de eventos para empresas organizadoras: usuarios, empresas, clientes, productos, eventos y cotizaciones, con panel de administración y API en ASP.NET Core. Es mi proyecto de estadías del TSU, hecho en OpSET en 2024.</p>
-        <ul class="stack"><li>React</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>ASP.NET Core 8</li><li>EF Core</li><li>SQL Server</li></ul>
-        <div class="links">
-          <a class="btn" href="https://github.com/Gabriel-Garcia69/EventsG">Ver código</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section id="stack" class="wrap">
-    <div class="section-head">
-      <h2>Stack</h2>
-      <p>Lo que uso en cada capa de un sistema.</p>
-    </div>
-    <div class="layers">
-      <div class="layer">
-        <h3>Interfaz</h3><small>Lo que ve el usuario</small>
-        <ul><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Redux Toolkit</li><li>Capacitor</li></ul>
-      </div>
-      <div class="layer">
-        <h3>API</h3><small>La lógica del negocio</small>
-        <ul><li>C# y ASP.NET Core</li><li>Clean Architecture</li><li>JWT e Identity</li><li>Node.js y NestJS</li><li>Mercado Pago, Stripe y Pakke</li></ul>
-      </div>
-      <div class="layer">
-        <h3>Datos</h3><small>Donde vive la información</small>
-        <ul><li>SQL Server</li><li>Entity Framework Core</li><li>Supabase</li><li>Docker</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="motto wrap" aria-label="Cómo trabajo">
-    <blockquote>Primero entender el problema; <em>después, el código.</em></blockquote>
-  </section>
-
-  <section id="contacto" class="contact">
-    <div class="wrap">
-      <div>
-        <h2>¿Platicamos?</h2>
-        <p>Escríbeme, llámame o revisa mi código.</p>
-        <ul class="reach">
-          <li><a href="mailto:gabo.garcia.osorio@gmail.com">gabo.garcia.osorio@gmail.com</a></li>
-          <li><a href="tel:+529982582169">998 258 2169</a></li>
-        </ul>
-      </div>
-      <a class="btn" href="https://github.com/Gabriel-Garcia69">Abrir GitHub</a>
-    </div>
+  <!-- ============ Contacto ============ -->
+  <section class="contact" id="contacto" data-tone="dark" aria-labelledby="contacto-t">
+    <h2 class="contact__title" id="contacto-t" data-morph>¿Platicamos?</h2>
+    <p class="contact__lede">Escríbeme, llámame o revisa mi código.</p>
+    <ul class="reach">
+      <li><a href="mailto:gabo.garcia.osorio@gmail.com">gabo.garcia.osorio@gmail.com</a></li>
+      <li><a href="tel:+529982582169">998 258 2169</a></li>
+      <li><a href="https://github.com/Gabriel-Garcia69" target="_blank" rel="noopener noreferrer">github.com/Gabriel-Garcia69</a></li>
+    </ul>
+    <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap"><span>Gabriel García Osorio, 2026</span><span>Hecho en Cancún, México</span></div>
+<footer class="foot" data-tone="dark">
+  <p>Gabriel García Osorio, 2026</p>
+  <p>Hecho en Cancún, México</p>
+  <p><a href="fonts/LICENSE-fonts.txt">Licencias de las tipografías</a></p>
 </footer>
 
-<script>
-  (function () {
-    // Cambia entre las dos capturas de cada proyecto.
-    document.querySelectorAll('.shot').forEach(function (shot) {
-      var buttons = shot.querySelectorAll('.switch button');
-      buttons.forEach(function (btn, i) {
-        btn.addEventListener('click', function () {
-          shot.classList.toggle('alt-on', i === 1);
-          buttons.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
-        });
-      });
-    });
-
-    // La cortina roja se abre la primera vez que cada captura entra en pantalla.
-    var stages = document.querySelectorAll('.stage');
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!('IntersectionObserver' in window) || reduce) {
-      stages.forEach(function (el) { el.classList.add('in'); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.3 });
-      stages.forEach(function (el) { io.observe(el); });
-    }
-
-    // Botón para pausar la tira de tecnologías.
-    var ticker = document.getElementById('ticker');
-    var pause = ticker.querySelector('.pause');
-    pause.addEventListener('click', function () {
-      var paused = ticker.classList.toggle('paused');
-      pause.setAttribute('aria-pressed', String(paused));
-      pause.setAttribute('aria-label', paused ? 'Reanudar el movimiento de la tira' : 'Pausar el movimiento de la tira');
-    });
-  })();
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>

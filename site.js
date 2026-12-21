@@ -235,3 +235,18 @@
   (doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(ready));
   setTimeout(ready, 1800);
 })();
+
+/* ── Tráiler de Abby's Tower: se abre en un diálogo sin salir de la página ── */
+(() => {
+  const dlg = document.getElementById('abby-trailer');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const video = dlg.querySelector('video');
+  document.querySelectorAll('[data-trailer]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    dlg.showModal();
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => video.pause());
+})();

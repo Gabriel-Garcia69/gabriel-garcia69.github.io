@@ -235,6 +235,9 @@
   .contact .btn { border-color: var(--black); color: var(--black); }
   .contact .btn:hover { background: var(--black); color: var(--red); }
   .contact :focus-visible { outline-color: var(--black); }
+  .reach { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-weight: 800; font-size: clamp(1.05rem, 3.2vw, 1.75rem); letter-spacing: -0.01em; }
+  .reach a { color: inherit; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  .reach a:hover { background: var(--black); color: var(--red); text-decoration-color: transparent; }
 
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
 
@@ -353,7 +356,7 @@
         <h3>Etheria Life</h3>
         <p>Plataforma para una agencia de viajes de Cancún: destinos, hoteles, promociones y cotización por WhatsApp. Incluye un panel para reservas, cotizaciones, clientes y finanzas, y una app Android del equipo con notificaciones push.</p>
         <ul class="stack"><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>ASP.NET Core 8</li><li>SQL Server</li><li>Capacitor</li><li>Firebase</li></ul>
-        <p class="private">Código y sitio privados del cliente. Si quieres, te enseño una demo.</p>
+        <p class="private">Código y sitio privados del cliente.</p>
       </div>
     </article>
 
@@ -376,7 +379,7 @@
         <h3>Barber</h3>
         <p>Plataforma para barberías con varias sucursales: cada una con su página pública, agenda de citas, caja, órdenes con código QR, cobros con Stripe, comisiones por barbero y reportes de ingresos.</p>
         <ul class="stack"><li>.NET 9</li><li>Clean Architecture</li><li>EF Core</li><li>SQL Server</li><li>React + TypeScript</li><li>xUnit</li><li>Docker</li></ul>
-        <p class="private">Código privado mientras lo termino. Si quieres, te enseño una demo.</p>
+        <p class="private">Código privado mientras lo termino.</p>
       </div>
     </article>
 
@@ -436,7 +439,11 @@
     <div class="wrap">
       <div>
         <h2>¿Platicamos?</h2>
-        <p>Escríbeme por GitHub.</p>
+        <p>Escríbeme, llámame o revisa mi código.</p>
+        <ul class="reach">
+          <li><a href="mailto:gabo.garcia.osorio@gmail.com">gabo.garcia.osorio@gmail.com</a></li>
+          <li><a href="tel:+529982582169">998 258 2169</a></li>
+        </ul>
       </div>
       <a class="btn" href="https://github.com/Gabriel-Garcia69">Abrir GitHub</a>
     </div>

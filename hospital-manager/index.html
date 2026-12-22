@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <script>
+      // GitHub Pages no conoce las rutas de la app: el 404.html del portafolio manda /hospital-manager/login
+      // aquí como ?ruta=/login, y se recupera la dirección antes de que arranque el router.
+      {
+        const ruta = new URLSearchParams(location.search).get('ruta');
+        if (ruta?.startsWith('/')) history.replaceState(null, '', location.pathname.replace(/\/$/, '') + ruta);
+      }
+    </script>
+    <title>Hospital Manager · Citas médicas</title>
+    <meta
+      name="description"
+      content="App móvil de citas médicas con roles de paciente, doctor y administración. Demo en vivo: la API de FastAPI corre en tu navegador con Pyodide."
+    />
+    <meta property="og:title" content="Hospital Manager · Citas médicas" />
+    <meta
+      property="og:description"
+      content="Agenda, confirma y da seguimiento a citas médicas. React Native (Expo) + FastAPI."
+    />
+    <meta property="og:type" content="website" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #e4efec;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <meta name="theme-color" content="#0B7A6B">
+<link rel="icon" href="/hospital-manager/favicon.ico"/></head>
+  <body>
+    <noscript>Necesitas activar JavaScript para usar Hospital Manager.</noscript>
+    <div id="root"></div>
+  <script src="/hospital-manager/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/hospital-manager/_expo/static/js/web/__common-124c3e742bb26bd7e626e36aadd21c67.js" defer></script><script src="/hospital-manager/_expo/static/js/web/entry-dd50288bbac3be14df073a55a3dd5b5e.js" defer></script>
+</body>
+</html>

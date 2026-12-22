@@ -198,8 +198,6 @@ a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;font-weight:650;text-decoration:none;color:var(--btn-fg);background:var(--btn-bg);border-radius:var(--btn-r,0);transition:transform .3s var(--out),box-shadow .3s,filter .3s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;font-weight:550}
-.lnk:hover{text-decoration-thickness:2px}
 .note{margin:0;color:var(--w-mute);font-size:.9375rem}
 .world__origin{margin:0;color:var(--w-mute);font-size:.8125rem;max-width:44ch}
 
@@ -460,7 +458,6 @@ html:not(.is-pinned) .world--abby .shot__win{border:9px solid transparent;border
 .world--hospital .hm-l2{color:#A8E6D5}
 .world--hospital .tags li{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;color:#CDEFE6;background:rgba(168,230,213,.1)}
 .world--hospital .btn{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;box-shadow:0 12px 30px -12px rgba(94,234,212,.65)}
-.world--hospital .lnk{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 .world--hospital .note{margin-top:1.1rem;font-size:.875rem}
 .world--hospital .note code{font-family:var(--shell);font-variation-settings:"MONO" 1,"CASL" 0;font-size:.95em;color:#EAF6F2;background:rgba(168,230,213,.16);padding:.08em .42em;border-radius:6px}
 .is-pinned .world--hospital .frame{margin-top:38px;border-radius:0 0 16px 16px;box-shadow:0 0 0 1px rgba(168,230,213,.3),0 50px 100px -40px rgba(0,0,0,.85),0 0 120px -40px rgba(45,212,191,.35)}
